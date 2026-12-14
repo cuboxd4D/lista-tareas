@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>tareas</title>
+  <link rel="icon" href="book-bookmark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1><img class="brand-icon" src="book-bookmark.svg" alt="">tareas</h1>
+  </header>
+
+  <main class="app">
+    <form class="task-form" id="task-form" novalidate>
+      <label class="sr-only" for="task-input">Nueva tarea</label>
+      <div class="task-input-wrap">
+        <img class="task-input-icon" src="book-bookmark.svg" alt="" aria-hidden="true">
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          placeholder="Nueva tarea..."
+          autocomplete="off"
+          maxlength="160"
+        >
+      </div>
+      <button class="add-button" type="submit">Agregar tarea</button>
+    </form>
+
+    <section class="task-area" aria-label="Lista de tareas">
+      <p class="empty-message" id="empty-message">No hay tareas pendientes</p>
+      <ul class="task-list" id="task-list"></ul>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <span class="task-text"></span>
+      <div class="task-actions">
+        <button class="task-action" type="button" data-action="toggle">Check</button>
+        <button class="task-action" type="button" data-action="delete">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <footer class="footer">creado con <span aria-label="amor">♥</span></footer>
+</body>
+</html>
